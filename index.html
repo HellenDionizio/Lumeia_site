@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumèia | Beleza que acompanha o florescer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:#F5F1E8;
+color:#111;
+}
+
+header{
+background:#C9C2AD;
+text-align:center;
+padding:30px 20px;
+}
+
+header h1{
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin:0;
+letter-spacing:2px;
+}
+
+header p{
+margin-top:10px;
+font-size:16px;
+}
+
+nav{
+background:#A8B08C;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+text-decoration:none;
+color:#111;
+margin:0 20px;
+font-weight:500;
+}
+
+.produtos{
+padding:60px 20px;
+text-align:center;
+}
+
+.produtos h2{
+font-family:'Playfair Display',serif;
+font-size:32px;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.06);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.imagem-container{
+overflow:hidden;
+border-radius:15px;
+}
+
+.card img{
+width:100%;
+transition:0.5s;
+cursor:pointer;
+}
+
+.card img:hover{
+transform:scale(1.15);
+}
+
+.card h3{
+font-family:'Playfair Display',serif;
+margin:15px 0 5px;
+font-size:22px;
+}
+
+.descricao{
+font-size:14px;
+color:#7A4E2A;
+}
+
+footer{
+background:#C9C2AD;
+text-align:center;
+padding:20px;
+margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>LUMÈIA</h1>
+<p>Beleza que acompanha o florescer 🌻</p>
+</header>
+
+<nav>
+<a href="#">Início</a>
+<a href="#">Sobre</a>
+<a href="#">Coleção</a>
+<a href="#">Contato</a>
+</nav>
+
+<section class="produtos">
+<h2>Nossa Coleção</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="imagem-container">
+<img src="camelia.jpg" onclick="abrirImagem(this.src)" alt="Laço Camélia">
+</div>
+<h3>Camélia</h3>
+<p class="descricao">Laço vermelho que representa amor, força e elegância.</p>
+</div>
+
+<div class="card">
+<div class="imagem-container">
+<img src="lumeia.jpg" onclick="abrirImagem(this.src)" alt="Laço Lumeia">
+</div>
+<h3>Lumeia</h3>
+<p class="descricao">O primeiro laço da marca, em verde, símbolo de esperança e começo.</p>
+</div>
+
+<div class="card">
+<div class="imagem-container">
+<img src="margarida.jpg" onclick="abrirImagem(this.src)" alt="Laço Margarida">
+</div>
+<h3>Margarida</h3>
+<p class="descricao">Laço amarelo que transmite luz, alegria e delicadeza.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Lumèia - Marca Brasileira
+</footer>
+
+<!-- MODAL PARA AMPLIAR IMAGEM -->
+<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
+<img id="imagemAmpliada" style="max-width:90%; max-height:90%; border-radius:15px;">
+</div>
+
+<script>
+function abrirImagem(src){
+document.getElementById("modal").style.display="flex";
+document.getElementById("imagemAmpliada").src=src;
+}
+
+document.getElementById("modal").onclick=function(){
+this.style.display="none";
+}
+</script>
+
+</body>
+</html>
