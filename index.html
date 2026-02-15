@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lumèia | Beleza que acompanha o florescer</title>
+<title>LUMÈIA | Beleza que acompanha o florescer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -12,13 +12,14 @@ body{
 margin:0;
 font-family:'Montserrat',sans-serif;
 background:#F5F1E8;
-color:#111;
+color:#2E2E2E;
+transition:0.3s;
 }
 
 header{
 background:#C9C2AD;
 text-align:center;
-padding:30px 20px;
+padding:40px 20px;
 }
 
 header h1{
@@ -109,6 +110,39 @@ text-align:center;
 padding:20px;
 margin-top:60px;
 }
+
+/* ACESSIBILIDADE */
+
+.acessibilidade{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#A8B08C;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.acessibilidade button{
+border:none;
+padding:8px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.contraste{
+background:black !important;
+color:white !important;
+}
+
+.contraste header,
+.contraste nav,
+.contraste footer{
+background:black !important;
+}
 </style>
 </head>
 
@@ -136,7 +170,7 @@ margin-top:60px;
 <img src="camelia.jpg" onclick="abrirImagem(this.src)" alt="Laço Camélia">
 </div>
 <h3>Camélia</h3>
-<p class="descricao">Laço vermelho que representa amor, força e elegância.</p>
+<p class="descricao">Laço vermelho que representa amor e elegância.</p>
 </div>
 
 <div class="card">
@@ -144,7 +178,7 @@ margin-top:60px;
 <img src="lumeia.jpg" onclick="abrirImagem(this.src)" alt="Laço Lumeia">
 </div>
 <h3>Lumeia</h3>
-<p class="descricao">O primeiro laço da marca, em verde, símbolo de esperança e começo.</p>
+<p class="descricao">O laço verde que simboliza esperança e início.</p>
 </div>
 
 <div class="card">
@@ -152,22 +186,46 @@ margin-top:60px;
 <img src="margarida.jpg" onclick="abrirImagem(this.src)" alt="Laço Margarida">
 </div>
 <h3>Margarida</h3>
-<p class="descricao">Laço amarelo que transmite luz, alegria e delicadeza.</p>
+<p class="descricao">Laço amarelo que transmite luz e alegria.</p>
 </div>
 
 </div>
 </section>
 
 <footer>
-© 2026 Lumèia - Marca Brasileira
+© 2026 LUMÈIA - Marca Brasileira
 </footer>
 
-<!-- MODAL PARA AMPLIAR IMAGEM -->
+<!-- MODAL IMAGEM -->
 <div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
 <img id="imagemAmpliada" style="max-width:90%; max-height:90%; border-radius:15px;">
 </div>
 
+<!-- MENU ACESSIBILIDADE -->
+<div class="acessibilidade">
+<button onclick="lerPagina()">🔊 Ouvir</button>
+<button onclick="pararLeitura()">⏹ Parar</button>
+<button onclick="aumentarFonte()">A+</button>
+<button onclick="diminuirFonte()">A-</button>
+<button onclick="altoContraste()">🌙 Contraste</button>
+</div>
+
+<!-- VLibras -->
+<div vw class="enabled">
+<div vw-access-button class="active"></div>
+<div vw-plugin-wrapper>
+<div class="vw-plugin-top-wrapper"></div>
+</div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 <script>
+new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<script>
+let fala;
+
 function abrirImagem(src){
 document.getElementById("modal").style.display="flex";
 document.getElementById("imagemAmpliada").src=src;
@@ -175,6 +233,29 @@ document.getElementById("imagemAmpliada").src=src;
 
 document.getElementById("modal").onclick=function(){
 this.style.display="none";
+}
+
+function lerPagina(){
+pararLeitura();
+fala = new SpeechSynthesisUtterance(document.body.innerText);
+fala.lang = "pt-BR";
+speechSynthesis.speak(fala);
+}
+
+function pararLeitura(){
+speechSynthesis.cancel();
+}
+
+function aumentarFonte(){
+document.body.style.fontSize="larger";
+}
+
+function diminuirFonte(){
+document.body.style.fontSize="smaller";
+}
+
+function altoContraste(){
+document.body.classList.toggle("contraste");
 }
 </script>
 
